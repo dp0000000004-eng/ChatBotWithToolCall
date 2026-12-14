@@ -1,12 +1,16 @@
 from openai import OpenAI
 from datetime import datetime
+from dotenv import load_dotenv
+import os
+
 
 def llm_after_tool_call(prompt):
     try:
-            
+
+        load_dotenv()
         client = OpenAI(
             base_url="https://integrate.api.nvidia.com/v1",
-            api_key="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",
+            api_key=os.geten("nvidia_api_key"),
             timeout=60.0
         )
 
@@ -58,7 +62,7 @@ def llm_call(prompt):
             
         client = OpenAI(
             base_url="https://integrate.api.nvidia.com/v1",
-            api_key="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",
+            api_key=os.geten("nvidia_api_key"),
             timeout=60.0
         )
 
